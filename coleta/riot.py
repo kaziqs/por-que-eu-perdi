@@ -3,7 +3,7 @@ import time
 
 import requests
 from dotenv import load_dotenv
-from urllib.parse import quote
+from urllib.parse import quote # codifica espaços e caracteres especiais para usar na url
 
 load_dotenv()
 
@@ -40,20 +40,19 @@ def pedir(caminho, parametros=None):
     
     raise SystemExit("Não foi possível obter os dados após 3 tentativas")
 
-def buscar_puuid(nome, tag):
+def buscar_puuid(nome, tag): 
     
     nome = quote(nome, safe="")
     tag = quote(tag, safe="")
     
-    path = f"/riot/account/v1/accounts/by-riot-id/{nome}/{tag}"
+    path = f"/riot/account/v1/accounts/by-riot-id/{nome}/{tag}" # url com o nome e tag já codificados
 
-    dados = pedir(path)
+    dados = pedir(path) # dados da conta
     return dados["puuid"]
 
 def buscar_ids(puuid, comeco, quantidade):
 
-    
-    path = f"/lol/match/v5/matches/by-puuid/{puuid}/ids"
+    path = f"/lol/match/v5/matches/by-puuid/{puuid}/ids" # url com o puuid da conta no .env
 
     params = {
         "start": comeco,
@@ -63,7 +62,7 @@ def buscar_ids(puuid, comeco, quantidade):
     return pedir(path, params)
 
 def buscar_partida(id):
-    path = f"/lol/match/v5/matches/{id}"
+    path = f"/lol/match/v5/matches/{id}" # url com o id da partida
     return pedir(path)
 
 def resumir(partida, puuid):
