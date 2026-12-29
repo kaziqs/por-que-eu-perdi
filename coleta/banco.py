@@ -45,10 +45,11 @@ def ja_tem(conexao, id):
 
 def validas(conexao, limite=100):
     # 400 normal, 420 solo/duo, 440 flex, 480 e 490 rápidas. o ARAM (450) fica de fora por enquanto
+    # duracao >= 600: maior do que 10 minutos (600 segundos), menos de 10 minutos diz pouco sobre como eu jogo
     # DESC: da maior data para a menor, ou seja, da mais nova para a mais antiga
     resultado = conexao.execute("""
         SELECT * FROM partidas
-        WHERE fila IN (400, 420, 440, 480, 490) AND remake = 0
+        WHERE fila IN (400, 420, 440, 480, 490) AND remake = 0 AND duracao >= 600
         ORDER BY inicio DESC
         LIMIT ?
     """, (limite,))
