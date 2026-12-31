@@ -39,6 +39,9 @@ def montar(partidas, hoje):
     pagina["grupos"]["campeao"] = mais_jogados(pagina["grupos"]["campeao"])
     pagina["atualizado_em"] = hoje
 
+    # venceu vale 1 ou 0, então a soma é o número de vitórias. A página desenha um quadrado para cada uma
+    pagina["vitorias"] = sum(partida["venceu"] for partida in partidas)
+
     pagina["ultimas"] = []
     for partida in partidas[:20]:  # as 20 primeiras são as mais novas, porque o banco já entrega em ordem
         pagina["ultimas"].append(resumir_partida(partida))
