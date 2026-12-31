@@ -80,7 +80,8 @@ def resumir(partida, puuid):
                 "abates": participante["kills"],
                 "mortes": participante["deaths"],
                 "assistencias": participante["assists"],
-                "farm": participante["totalMinionsKilled"] + participante["neutralMinionsKilled"]
+                "farm": participante["totalMinionsKilled"] + participante["neutralMinionsKilled"],
+                "lado": participante["teamId"] # 100 é blue side e 200 é red side
             }
 
 

@@ -34,6 +34,15 @@ def faixa_duracao(segundos):
     return "Mais de 35 min"
 
 
+# em qual lado do mapa eu joguei
+def nome_lado(lado):
+    if lado == 100:
+        return "Blue side"
+    if lado == 200:
+        return "Red side"
+    return None  # sem essa informação, o groupby deixa a partida fora da conta dos lados
+
+
 # Diz se a partida veio depois de vitória ou de derrotas seguidas
 def streak(partidas):
     # recebe as partidas da mais antiga para a mais nova e devolve um nome para cada uma
@@ -103,22 +112,24 @@ def piores_winrates(grupos, taxa_geral):
 def analisar(partidas):
     # sem partidas, a divisão da taxa seria por zero
     if len(partidas) == 0:
-        grupos = {"sequencia": [], "horario": [], "duracao": [], "campeao": []}
+        grupos = {"sequencia": [], "horario": [], "duracao": [], "lado": [], "campeao": []}
         return {"total": 0, "taxa": 0, "piores": [], "grupos": grupos}
 
     # o banco entrega da mais nova para a mais antiga, e a sequência precisa do contrário
     antigas_primeiro = sorted(partidas, key=lambda partida: partida["inicio"])
 
-    # o DataFrame é uma tabela: uma linha por partida. Aqui ela ganha três colunas
+    # o DataFrame é uma tabela: uma linha por partida. Aqui ela ganha quatro colunas
     tabela = pd.DataFrame(antigas_primeiro)
     tabela["sequencia"] = streak(antigas_primeiro)
     tabela["horario"] = tabela["inicio"].apply(faixa_horario)  # apply usa a função em cada linha
     tabela["faixa_duracao"] = tabela["duracao"].apply(faixa_duracao)
+    tabela["nome_lado"] = tabela["lado"].apply(nome_lado)
 
     grupos = {
         "sequencia": calcular_winrate(tabela, "sequencia"),
         "horario": calcular_winrate(tabela, "horario"),
         "duracao": calcular_winrate(tabela, "faixa_duracao"),
+        "lado": calcular_winrate(tabela, "nome_lado"),
         "campeao": calcular_winrate(tabela, "campeao"),
     }
 
@@ -144,4 +155,5 @@ if __name__ == "__main__":
     mostrar("Por sequência", analise["grupos"]["sequencia"])
     mostrar("Por horário", analise["grupos"]["horario"])
     mostrar("Por duração", analise["grupos"]["duracao"])
+    mostrar("Por lado do mapa", analise["grupos"]["lado"])
     mostrar("Por campeão", analise["grupos"]["campeao"])

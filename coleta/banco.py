@@ -20,7 +20,8 @@ def abrir(caminho):
             abates INTEGER,
             mortes INTEGER,
             assistencias INTEGER,
-            farm INTEGER
+            farm INTEGER,
+            lado INTEGER
         )
     """)
     return conexao
@@ -32,7 +33,7 @@ def salvar(conexao, linha):
     conexao.execute("""
         INSERT OR IGNORE INTO partidas
         VALUES (:id, :inicio, :duracao, :fila, :remake, :venceu,
-                :campeao, :abates, :mortes, :assistencias, :farm)
+                :campeao, :abates, :mortes, :assistencias, :farm, :lado)
     """, linha)
     conexao.commit()  # grava no arquivo agora: se o programa parar, esta partida não se perde
 
